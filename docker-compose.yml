@@ -1,11 +1,10 @@
-version: '3.8'
-
 services:
   backend:
     build:
       context: ./NodeBack
       dockerfile: Dockerfile
     container_name: sgemd-backend
+    restart: unless-stopped
     ports:
       - "3005:3005"
     environment:
@@ -39,7 +38,7 @@ services:
     ports:
       - "3001:3000"
     environment:
-      - REACT_APP_API_URL=http://localhost:3005
+      - REACT_APP_API_URL=http://20.114.218.158:3005
     depends_on:
       - backend
     networks:

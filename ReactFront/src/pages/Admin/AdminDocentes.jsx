@@ -76,7 +76,7 @@ const AdminDocentes = () => {
   };
 
   const handleDesasignar = async (id) => {
-    if (!confirm('¿Está seguro de eliminar esta asignación?')) return;
+    if (!window.confirm('¿Está seguro de eliminar esta asignación?')) return;
     try {
       const res = await fetch(`${API_URL}/segmed/assignments/${id}`, {
         method: 'DELETE',

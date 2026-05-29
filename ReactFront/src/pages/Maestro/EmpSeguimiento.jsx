@@ -95,7 +95,7 @@ const EmpSeguimiento = () => {
   };
 
   const handleDeleteNote = async (notaId) => {
-    if (!confirm('¿Eliminar esta nota?')) return;
+    if (!window.confirm('¿Eliminar esta nota?')) return;
     
     try {
       const res = await fetch(`${API_URL}/segmed/tracing/${notaId}`, {

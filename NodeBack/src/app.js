@@ -38,7 +38,7 @@ const PORT = process.env.PORT || 3005;
 // 🔹 Middleware global
 // ============================
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:3001', 'http://127.0.0.1:3001', 'http://localhost:5173'],
+  origin: ['http://localhost:3000', 'http://localhost:3001', 'http://127.0.0.1:3001', 'http://localhost:5173', 'http://20.114.218.158:3001', 'http://20.114.218.158'],
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   credentials: true,
   allowedHeaders: ['Content-Type', 'Authorization'],
@@ -103,9 +103,19 @@ app.use('*', (req, res) => {
 // 🔹 Inicializar servidor
 // ============================
 async function startServer() {
-  const dbConnected = await testConnection();
+  const MAX_RETRIES = 10;
+  const RETRY_DELAY = 3000;
+
+  let dbConnected = false;
+  for (let i = 1; i <= MAX_RETRIES; i++) {
+    dbConnected = await testConnection();
+    if (dbConnected) break;
+    console.log(`Reintentando conexión a DB (${i}/${MAX_RETRIES}) en ${RETRY_DELAY / 1000}s...`);
+    await new Promise(r => setTimeout(r, RETRY_DELAY));
+  }
+
   if (!dbConnected) {
-    console.error('No se pudo conectar a la base de datos.');
+    console.error('No se pudo conectar a la base de datos tras varios intentos.');
     process.exit(1);
   }
 
